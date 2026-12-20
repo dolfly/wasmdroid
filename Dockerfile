@@ -25,7 +25,8 @@ RUN chmod +x deploy/entrypoint.sh deploy/fetch-release.sh
 RUN mkdir -p /opt/wasmdroid \
 	&& ./deploy/fetch-release.sh /app/local-data \
 	&& mv /app/local-data /opt/wasmdroid/local-data \
-	&& chown -R 1000:1000 /opt/wasmdroid/local-data
+	&& chown -R 1000:1000 /opt/wasmdroid/local-data \
+	&& chown 1000:1000 /app # the entrypoint puts the local-data symlink there
 
 USER 1000:1000
 EXPOSE 8497
