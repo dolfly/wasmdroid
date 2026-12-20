@@ -30,8 +30,11 @@ RUN chmod +x deploy/entrypoint.sh deploy/fetch-release.sh \
 
 # The release's files, downloaded once and checked against local/release.json, then moved out of /app/local-data
 # (which is a symlink to the data directory at run time).
-RUN ./deploy/fetch-release.sh /app/local-data \
-	&& mkdir -p /opt/wasmdroid && mv /app/local-data /opt/wasmdroid/local-data \
+# One layer: the files are fetched into /app/local-data (where run.mjs expects them) and moved in the same RUN, so
+# they are stored once.
+RUN mkdir -p /opt/wasmdroid \
+	&& ./deploy/fetch-release.sh /app/local-data \
+	&& mv /app/local-data /opt/wasmdroid/local-data \
 	&& chown -R 1000:1000 /opt/wasmdroid/local-data
 
 # 8443: nginx (HTTPS, basic auth). 8497: the local server, on 127.0.0.1 inside the container only.
