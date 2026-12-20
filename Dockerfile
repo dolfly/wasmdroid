@@ -26,7 +26,8 @@ COPY local/ local/
 COPY worker/ worker/
 COPY deploy/ deploy/
 RUN chmod +x deploy/entrypoint.sh deploy/fetch-release.sh \
-	&& cp deploy/nginx.conf /etc/nginx/conf.d/wasmdroid.conf
+	&& cp deploy/nginx.conf /etc/nginx/conf.d/wasmdroid.conf \
+	&& nginx -t
 
 # The release's files, downloaded once and checked against local/release.json, then moved out of /app/local-data
 # (which is a symlink to the data directory at run time).
