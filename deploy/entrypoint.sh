@@ -13,6 +13,7 @@ DATA="${WASMDROID_DATA_DIR:-/app/local-data}"
 if [ -n "$WASMDROID_DATA_DIR" ]; then
 	mkdir -p "$DATA"
 	for f in "$BAKED"/*; do
+		[ -f "$f" ] || continue # site/ is unpacked from the page's zip by local/run.mjs itself
 		[ -e "$DATA/$(basename "$f")" ] || cp "$f" "$DATA/"
 	done
 	chown -R 1000:1000 "$DATA"
