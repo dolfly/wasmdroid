@@ -18,7 +18,7 @@ FROM node:22-bookworm-slim
 
 # nginx: the HTTPS + basic auth entry. apache2-utils: htpasswd, for making the password file on the server.
 RUN apt-get update \
-	&& apt-get install -y --no-install-recommends nginx apache2-utils ca-certificates \
+	&& apt-get install -y --no-install-recommends nginx apache2-utils ca-certificates openssl \
 	&& rm -rf /var/lib/apt/lists/* /etc/nginx/sites-enabled/default
 
 WORKDIR /app
@@ -27,7 +27,11 @@ COPY worker/ worker/
 COPY deploy/ deploy/
 RUN chmod +x deploy/entrypoint.sh deploy/fetch-release.sh \
 	&& cp deploy/nginx.conf /etc/nginx/conf.d/wasmdroid.conf \
-	&& nginx -t
+	# The config is checked with a throwaway certificate (the real one is a mount at run time).
+	&& mkdir -p /etc/nginx/ssl \
+	&& openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=build \
+		-keyout /etc/nginx/ssl/key.pem -out /etc/nginx/ssl/cert.pem 2>/dev/null \
+	&& nginx -t && rm -rf /etc/nginx/ssl
 
 # The release's files, downloaded once and checked against local/release.json, then moved out of /app/local-data
 # (which is a symlink to the data directory at run time).
