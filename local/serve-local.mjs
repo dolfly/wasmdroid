@@ -39,7 +39,10 @@ const ISOLATION = {
 	"cross-origin-embedder-policy": "require-corp",
 	"cross-origin-resource-policy": "same-origin",
 };
-const HOST = "127.0.0.1";
+// WASMDROID_HOST (self-hosted image, deploy/): the address to listen on when a reverse proxy in front reaches the
+// server through a container port instead of this computer's loopback. The relay's own-origin check below still
+// only accepts the loopback names.
+const HOST = process.env.WASMDROID_HOST || "127.0.0.1";
 const STOP_FILE = path.join(HERE, "stop.now");
 const stopped = () => process.env.STOP === "1" || existsSync(STOP_FILE);
 // The local stand-in for the Worker's COOKIE_KEY and Turnstile's test secret; the dummy token is what the test site key gives.

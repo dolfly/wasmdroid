@@ -7,8 +7,8 @@
 # The release's default files (page, Android image, the 1080 x 4 CPUs phone, ~1.3 GB) are downloaded and SHA-256
 # checked at build time by running local/run.mjs once; they are baked in at /opt/wasmdroid/local-data.
 #
-# Run (deploy/compose.yaml): publish 8497 on one host address, mount a volume at /data/local-data and set
-# WASMDROID_DATA_DIR=/data/local-data (the volume is filled from the baked copy on the first start).
+# Run (deploy/compose.yaml): publish 8497 on one host address (WASMDROID_HOST=0.0.0.0 inside the container),
+# mount a volume at /data/local-data and set WASMDROID_DATA_DIR=/data/local-data (the volume is filled from the baked copy on the first start).
 # The page's own relay address is baked in as ws://127.0.0.1:8497/wisp/, so through a proxy the phone in the page
 # has no internet; the page, Android and installing an APK by dragging it in do not need it.
 

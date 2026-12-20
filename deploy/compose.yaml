@@ -15,6 +15,7 @@ services:
       - "192.168.144.131:8498:8497" # the local server, on the LAN address only (the proxy's origin)
     environment:
       WASMDROID_DATA_DIR: /data/local-data
+      WASMDROID_HOST: 0.0.0.0 # listen on the container's address; the host publishes it on one address:port
     volumes:
       - ./local-data:/data/local-data
     logging:
