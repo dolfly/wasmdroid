@@ -440,7 +440,7 @@ export function serveLocal({ site, sets, image, port = 8497, bucket, relayLog } 
 		server.listen(port, HOST, () => {
 			server.off("error", reject);
 			port = server.address().port;
-			own = [`${HOST}:${port}`, `localhost:${port}`];
+			own = [`127.0.0.1:${port}`, `localhost:${port}`]; // the loopback names, whatever WASMDROID_HOST is
 			resolve(server);
 		});
 	});
