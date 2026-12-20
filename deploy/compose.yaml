@@ -1,0 +1,24 @@
+# Self-hosted wasmdroid on one server. Copy to the server (e.g. /data/wasmdroid/compose.yaml), make the three
+# mounted files, then: docker compose -p wasmdroid up -d
+#   ssl/cert.pem, ssl/key.pem     a certificate the clients trust (key readable by root only is fine)
+#   htpasswd                      htpasswd -Bbn <user> '<password>' > htpasswd && chmod 600 htpasswd
+#   local-data/                   chown 1000:1000 local-data (filled from the image on the first start)
+# The image is built by CI (.github/workflows/docker.yml) and pushed to ghcr.io/dolfly/wasmdroid; the server
+# only pulls it. Through a registry mirror, change the image name, e.g. ghcr.nju.edu.cn/dolfly/wasmdroid:latest.
+
+services:
+  wasmdroid:
+    image: ghcr.io/dolfly/wasmdroid:latest
+    container_name: wasmdroid
+    restart: unless-stopped
+    ports:
+      - "192.168.144.131:8498:8443" # the HTTPS entry, on the LAN address only
+    environment:
+      WASMDROID_DATA_DIR: /data/local-data
+    volumes:
+      - ./ssl:/etc/nginx/ssl:ro
+      - ./htpasswd:/etc/nginx/htpasswd:ro
+      - ./local-data:/data/local-data
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
